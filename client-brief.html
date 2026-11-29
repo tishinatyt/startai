@@ -233,8 +233,8 @@
         <h2 class="q">Що потрібно зробити?</h2>
         <p class="hint">Можна обрати кілька. Кожну послугу можна замовити окремо, а можна весь пакет під ключ.</p>
         <div class="opts multi" data-key="services" data-mode="multi">
-          <button type="button" class="opt wide" data-v="Весь пакет «Власна справа»"><span class="mk"></span><span><b>Весь пакет «Власна справа»</b><small>сайт, заявки в Telegram, Google Бізнес, соцмережі та реклама — запуск під ключ</small></span></button>
-          <button type="button" class="opt" data-v="Сайт"><span class="mk"></span><span><b>Сайт</b><small>який продає і приймає заявки</small></span></button>
+          <button type="button" class="opt wide" data-v="Весь пакет «Власна справа»"><span class="mk"></span><span><b>Весь пакет «Власна справа»</b><small>сайт з воронкою продажів, заявки в Telegram, Google Бізнес, соцмережі та реклама — запуск під ключ</small></span></button>
+          <button type="button" class="opt" data-v="Сайт з воронкою продажів"><span class="mk"></span><span><b>Сайт з воронкою продажів</b><small>веде клієнта від першого екрана до заявки</small></span></button>
           <button type="button" class="opt" data-v="Заявки в Telegram"><span class="mk"></span><span><b>Заявки в Telegram</b><small>кожна заявка одразу вам у телефон</small></span></button>
           <button type="button" class="opt" data-v="Google Бізнес і Карти"><span class="mk"></span><span><b>Google Бізнес і Карти</b><small>щоб вас знаходили поруч</small></span></button>
           <button type="button" class="opt" data-v="Соцмережі + таргет"><span class="mk"></span><span><b>Соцмережі + таргет</b><small>Instagram і Facebook під ключ</small></span></button>
@@ -407,7 +407,7 @@
 
   /* presets from links: ?biz=, ?goals=, ?calc= (econom calculator) */
   const bizMap={services:'Послуги',shop:'Магазин / товари',food:'Кафе / їжа',beauty:'Краса / медицина',law:'Юрист / консалтинг',build:'Будівництво / ремонт',farm:'Виробництво / ферма',other:'Інше'};
-  const goalMap={leads:'Заявки в Telegram',sell:'Сайт',maps:'Google Бізнес і Карти',ads:'Google Ads',bot:'Заявки в Telegram'};
+  const goalMap={leads:'Заявки в Telegram',sell:'Сайт з воронкою продажів',maps:'Google Бізнес і Карти',ads:'Google Ads',bot:'Заявки в Telegram'};
   const goalLabels={leads:'Заявки',sell:'Продажі онлайн',bot:'Відповіді 24/7',maps:'Google Карти',ads:'Реклама'};
   if(params.get('biz')) preset('biz', bizMap[params.get('biz')]||'Інше');
   const goals=(params.get('goals')||'').split(',').filter(g=>goalLabels[g]);
@@ -427,7 +427,7 @@
   const calc=params.get('calc');
   let quote=null; try{ quote=decodeQuote(calc); }catch(e){ quote=null; }
   if(quote){
-    preset('services','Сайт');
+    preset('services','Сайт з воронкою продажів');
     if(/(^|,)google(,|$)/.test(calc)) preset('services','Google Бізнес і Карти');
     if(/(^|,)ads(,|$)/.test(calc)) preset('services','Google Ads');
   }
