@@ -757,6 +757,7 @@
     @media (prefers-reduced-motion: reduce) { .neon-sign { animation: none; } }
   </style>
   <link rel="stylesheet" href="assets/calculator.css" />
+<style>/* native cursor — custom cursor removed (lag) */ body{cursor:auto!important} a,button,.btn{cursor:pointer!important} #cursor,#cursor-ring{display:none!important}</style>
 </head>
 <body>
 
@@ -768,8 +769,7 @@
 </div>
 
 <!-- CURSOR -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
+
 
 <!-- NAV -->
 <nav>
@@ -985,7 +985,7 @@
       <article class="faq-item"><h3>Що входить у пакет?</h3><p>Односторінковий сайт та AI чат-бот, який відповідає клієнтам і збирає звернення 24/7.</p></article>
       <article class="faq-item"><h3>Чи підходить пакет для Дія.Грант?</h3><p>Приймаємо такі проєкти в роботу. Відповідність заявки умовам програми визначає організатор гранту.</p></article>
     </div>
-    <p class="package-links">Інші рішення StartAI: <a href="index.html">повний пакет в Україні</a>, <a href="start-de.html" lang="de">StartAI Deutschland</a> та <a href="start-de2.html" lang="de">альтернативна німецька версія</a>.</p>
+    <p class="package-links">Інші рішення StartAI: <a href="vlasna-sprava.html">грант «Власна справа»: сайт і реклама</a>, <a href="index.html">повний пакет в Україні</a>, <a href="start-de.html" lang="de">StartAI Deutschland</a> та <a href="start-de2.html" lang="de">альтернативна німецька версія</a>.</p>
   </div>
 </section>
 
@@ -1032,38 +1032,6 @@
 </div>
 
 <script>
-  /* ── CURSOR — translate3d avoids layout reflow on every mousemove ── */
-  const cur = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0, ringFrame = 0;
-  /* half-sizes for centering without left/top offset tricks */
-  const CUR_HALF = 5, RING_HALF = 16;
-
-  function animRing() {
-    rx += (mx - rx) * 0.14;
-    ry += (my - ry) * 0.14;
-    ring.style.transform = `translate3d(${rx - RING_HALF}px,${ry - RING_HALF}px,0)`;
-    if (Math.abs(mx - rx) > 0.2 || Math.abs(my - ry) > 0.2) {
-      ringFrame = requestAnimationFrame(animRing);
-    } else {
-      ringFrame = 0;
-    }
-  }
-
-  if (matchMedia('(pointer: fine)').matches) {
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cur.style.transform = `translate3d(${mx - CUR_HALF}px,${my - CUR_HALF}px,0)`;
-      if (!ringFrame) ringFrame = requestAnimationFrame(animRing);
-    }, { passive: true });
-  }
-
-  /* CSS :hover handles the scale — only need class for dot-size change */
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => cur.classList.add('big'));
-    el.addEventListener('mouseleave', () => cur.classList.remove('big'));
-  });
-
   /* ── SCROLL REVEAL ── */
   const revealObs = new IntersectionObserver(entries => {
     entries.forEach(e => {

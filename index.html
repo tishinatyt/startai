@@ -733,6 +733,7 @@
     }
     @media (prefers-reduced-motion: reduce) { .neon-sign { animation: none; } }
   </style>
+<style>/* native cursor — custom cursor removed (lag) */ body{cursor:auto!important} a,button,.btn{cursor:pointer!important} #cursor,#cursor-ring{display:none!important}</style>
 </head>
 <body>
 <style>
@@ -786,8 +787,7 @@
 </div>
 
 <!-- CURSOR -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
+
 
 <!-- NAV -->
 <nav>
@@ -926,8 +926,9 @@
       <div class="how-note reveal reveal-delay-2">
         <div class="how-note-big">до 50%</div>
         <div class="how-note-text">вартості контенту й послуг можна покрити грантом «Власна справа 2.0». Точні напрями та частки витрат підтверджуйте на порталі «Дія» на момент подачі.</div>
-        <div style="margin-top:22px;">
+        <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
           <a href="client-brief.html" class="btn" style="font-size:14px; padding:12px 24px;">Заповнити бриф →</a>
+          <a href="vlasna-sprava.html" class="btn btn-outline" style="font-size:14px; padding:12px 24px;">Все про грант</a>
         </div>
       </div>
     </div>
@@ -1007,7 +1008,7 @@
       <article class="faq-item"><h3>Чи обов'язково бути учасником гранту?</h3><p>Ні. Пакет зручний для учасників «Власна справа», але послуги доступні кожному бізнесу.</p></article>
       <article class="faq-item"><h3>Чи підходить пакет для гранту «Власна справа 2.0»?</h3><p>Так. Витрати можна покрити грантом; відповідність умовам підтверджує організатор через Дію.</p></article>
     </div>
-    <p class="package-links">Інші рішення StartAI: <a href="econom.html">пакет Економ: сайт + AI бот</a>, <a href="start-de.html" lang="de">StartAI Deutschland</a> та <a href="start-de2.html" lang="de">альтернативна версія</a>.</p>
+    <p class="package-links">Детально: <a href="vlasna-sprava.html">грант «Власна справа» — на що можна витратити кошти</a>. Інші рішення StartAI: <a href="econom.html">пакет Економ: сайт + AI бот</a>, <a href="start-de.html" lang="de">StartAI Deutschland</a> та <a href="start-de2.html" lang="de">альтернативна версія</a>.</p>
   </div>
 </section>
 
@@ -1049,25 +1050,6 @@
 </div>
 
 <script>
-  const cur = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  let mx=0,my=0,rx=0,ry=0,ringFrame=0; const CUR_HALF=5,RING_HALF=16;
-  function animRing(){
-    rx+=(mx-rx)*0.14; ry+=(my-ry)*0.14;
-    ring.style.transform=`translate3d(${rx-RING_HALF}px,${ry-RING_HALF}px,0)`;
-    if(Math.abs(mx-rx)>0.2||Math.abs(my-ry)>0.2){ringFrame=requestAnimationFrame(animRing);}else{ringFrame=0;}
-  }
-  if(matchMedia('(pointer: fine)').matches){
-    document.addEventListener('mousemove',e=>{
-      mx=e.clientX; my=e.clientY;
-      cur.style.transform=`translate3d(${mx-CUR_HALF}px,${my-CUR_HALF}px,0)`;
-      if(!ringFrame) ringFrame=requestAnimationFrame(animRing);
-    },{passive:true});
-  }
-  document.querySelectorAll('a, button').forEach(el=>{
-    el.addEventListener('mouseenter',()=>cur.classList.add('big'));
-    el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
-  });
   const revealObs=new IntersectionObserver(entries=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
   },{threshold:0.12});
