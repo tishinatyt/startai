@@ -759,10 +759,23 @@
     background:linear-gradient(135deg,var(--fire),var(--ember)); -webkit-background-clip:text; background-clip:text;
     -webkit-text-fill-color:transparent; margin-bottom:8px;
   }
-  /* bigger hero image so the poster text is readable */
-  @media(min-width:961px){ #hero .hero-grid { grid-template-columns:1fr 480px; gap:44px; } }
-  @media(max-width:960px) and (min-width:861px){ #hero .hero-grid { grid-template-columns:1fr 400px; } }
-  @media(max-width:860px){ #hero .hero-laptop-img { max-width:560px; } }
+  /* centered hero — dense poster shown large & readable */
+  #hero .hero-center { text-align:center; position:relative; z-index:1; }
+  #hero .hero-center .label { justify-content:center; }
+  #hero .hero-title { font-size:clamp(40px,6vw,92px); line-height:0.95; }
+  #hero .hero-divider { margin-left:auto; margin-right:auto; }
+  #hero .hero-sub { max-width:660px; margin:0 auto; }
+  #hero .hero-cta { justify-content:center; }
+  #hero .hero-okremo { margin:16px auto 0; max-width:640px; text-align:center; }
+  .hero-shot { margin:48px auto 0; max-width:900px; }
+  .hero-shot img { width:100%; height:auto; display:block; border-radius:14px;
+    border:1px solid rgba(46,111,242,0.22); box-shadow:0 24px 70px rgba(0,0,0,0.55), 0 0 60px rgba(46,111,242,0.14); }
+  .hero-metrics { display:flex; justify-content:center; gap:48px; flex-wrap:wrap; margin-top:34px; }
+  .hero-metrics .m { text-align:center; }
+  .hero-metrics .mv { font-family:'Bebas Neue',sans-serif; font-size:40px; letter-spacing:0.04em; color:var(--fire); line-height:1; }
+  .hero-metrics .mv.grn { color:var(--green); }
+  .hero-metrics .ml { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-top:9px; }
+  @media(max-width:560px){ .hero-metrics { gap:30px; } .hero-metrics .mv { font-size:32px; } }
 </style>
 
 <!-- AURORA -->
@@ -793,44 +806,31 @@
 <section id="hero">
   <div class="hero-ghost-num">01</div>
   <div class="container">
-    <div class="hero-grid">
-      <div class="hero-left">
-        <div class="hero-eyebrow reveal"><span class="label">Пакет «Власна справа»</span></div>
-        <h1 class="hero-title">
-          <span class="line-fire reveal reveal-delay-1">ПОВНИЙ ЗАПУСК</span>
-          <span class="line-dark reveal reveal-delay-2">ПІД ГРАНТ</span>
-        </h1>
-        <div class="hero-divider reveal reveal-delay-2"></div>
-        <p class="hero-sub reveal reveal-delay-2">
-          Сайт із калькулятором, заявки в Telegram, Google Бізнес, соцмережі та Google Ads.
-          <strong>Одна система, що приводить клієнтів.</strong>
-        </p>
-        <p class="grant-note reveal reveal-delay-3"><span>окремо</span>Кожну послугу можна замовити й окремо — для будь-якого бізнесу, не лише для учасників гранту.</p>
-        <div class="hero-cta reveal reveal-delay-3">
-          <a href="https://t.me/cryptomaus" target="_blank" rel="noopener" class="btn btn-pulse">Написати в Telegram →</a>
-          <a href="client-brief.html" class="btn btn-outline">Заповнити бриф</a>
-        </div>
+    <div class="hero-center">
+      <div class="hero-eyebrow reveal"><span class="label">Пакет «Власна справа»</span></div>
+      <h1 class="hero-title">
+        <span class="line-fire reveal reveal-delay-1">ПОВНИЙ ЗАПУСК</span>
+        <span class="line-dark reveal reveal-delay-2">ПІД ГРАНТ «ВЛАСНА СПРАВА»</span>
+      </h1>
+      <div class="hero-divider reveal reveal-delay-2"></div>
+      <p class="hero-sub reveal reveal-delay-2">
+        Сайт із калькулятором, заявки в Telegram, Google Бізнес, соцмережі та Google Ads.
+        <strong>Одна система, що приводить клієнтів.</strong>
+      </p>
+      <p class="grant-note hero-okremo reveal reveal-delay-3"><span>окремо</span>Кожну послугу можна замовити й окремо — для будь-якого бізнесу, не лише для учасників гранту.</p>
+      <div class="hero-cta reveal reveal-delay-3">
+        <a href="https://t.me/cryptomaus" target="_blank" rel="noopener" class="btn btn-pulse">Написати в Telegram →</a>
+        <a href="client-brief.html" class="btn btn-outline">Заповнити бриф</a>
       </div>
-
-      <div class="hero-side reveal reveal-delay-2">
+      <div class="hero-shot reveal reveal-delay-3">
         <img src="assets/vlasna-sprava-grant.png"
              alt="Пакет «Власна справа» від StartAI — сайт з калькулятором, заявки в Telegram, Google Бізнес, соцмережі та Google Ads"
-             class="hero-laptop-img" width="640" height="640" loading="eager">
-        <div class="side-card">
-          <div class="side-card-title">// показники</div>
-          <div class="side-metric">
-            <span class="side-metric-label">Запуск</span>
-            <span class="side-metric-val" data-count="7" data-suffix=" ДНІВ">7 ДНІВ</span>
-          </div>
-          <div class="side-metric">
-            <span class="side-metric-label">Послуги</span>
-            <span class="side-metric-val grn">ОКРЕМО</span>
-          </div>
-          <div class="side-metric">
-            <span class="side-metric-label">Під грант</span>
-            <span class="side-metric-val">ТАК</span>
-          </div>
-        </div>
+             width="1254" height="1254" loading="eager">
+      </div>
+      <div class="hero-metrics reveal">
+        <div class="m"><div class="mv" data-count="7" data-suffix=" ДНІВ">7 ДНІВ</div><div class="ml">Запуск</div></div>
+        <div class="m"><div class="mv grn">ОКРЕМО</div><div class="ml">Послуги</div></div>
+        <div class="m"><div class="mv">ТАК</div><div class="ml">Під грант</div></div>
       </div>
     </div>
   </div>
