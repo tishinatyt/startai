@@ -759,6 +759,10 @@
     background:linear-gradient(135deg,var(--fire),var(--ember)); -webkit-background-clip:text; background-clip:text;
     -webkit-text-fill-color:transparent; margin-bottom:8px;
   }
+  /* bigger hero image so the poster text is readable */
+  @media(min-width:961px){ #hero .hero-grid { grid-template-columns:1fr 480px; gap:44px; } }
+  @media(max-width:960px) and (min-width:861px){ #hero .hero-grid { grid-template-columns:1fr 400px; } }
+  @media(max-width:860px){ #hero .hero-laptop-img { max-width:560px; } }
 </style>
 
 <!-- AURORA -->
