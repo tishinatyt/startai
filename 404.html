@@ -7,7 +7,7 @@
 <script>
 (function () {
   var l = window.location;
-  var svoyaBase = '/startai/svoya/';
+  var svoyaBase = '/svoya/';
   if (l.pathname.indexOf(svoyaBase) === 0) {
     try {
       sessionStorage.setItem('svoya:redirect', l.pathname + l.search + l.hash);

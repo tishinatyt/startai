@@ -24,7 +24,7 @@
 
 **Якщо відмова:**
 > *«Розумію. Можу надіслати короткий опис в Telegram — подивитесь у зручний час?»*
-→ Надіслати посилання на лендинг: `https://tishinatyt.github.io/startai/`
+→ Надіслати посилання на лендинг: `https://youstart.online/`
 
 **Результат кроку:** домовлена зустріч (Zoom/особисто) або відправлений лендинг.
 
@@ -46,14 +46,14 @@
 - Є брендові кольори / логотип?
 
 **Результат кроку:** клієнт каже «так» або «подумаю».
-Якщо «подумаю» → надіслати бриф: `https://tishinatyt.github.io/startai/client-brief.html`
+Якщо «подумаю» → надіслати бриф: `https://youstart.online/client-brief.html`
 
 ---
 
 ### Крок 3. Бриф
 
 **Варіант A** — клієнт заповнює онлайн:
-→ `https://tishinatyt.github.io/startai/client-brief.html`
+→ `https://youstart.online/client-brief.html`
 → Лід автоматично приходить в Telegram @cryptomaus
 
 **Варіант B** — заповнюємо разом під час дзвінка:
