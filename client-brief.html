@@ -116,6 +116,8 @@
 
     /* ACTIONS */
     .actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}
+    [hidden]{display:none!important}
+    .res-err{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin:-6px 0 18px}
     .btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:var(--fire);color:#fff;font-weight:600;font-size:15px;padding:15px 32px;border-radius:2px;transition:background .2s,opacity .2s}
     .btn:hover{background:#3f7cf5}
     .btn:disabled{opacity:.35;cursor:not-allowed}
@@ -306,16 +308,18 @@
 
       <!-- RESULT -->
       <div id="result">
-        <div class="ok"></div>
-        <h2 class="q">Бриф отримано</h2>
+        <div class="ok" id="res-ok"></div>
+        <h2 class="q" id="res-title">Бриф отримано</h2>
         <p class="hint" id="res-hint">Дякуємо! Ми вже бачимо ваші відповіді.</p>
-        <ol class="res-steps">
+        <p class="res-err" id="res-err" hidden></p>
+        <ol class="res-steps" id="res-steps">
           <li><span>1</span><div><b>Зв'яжемось з вами</b>у робочий час, найчастіше — того ж дня</div></li>
           <li><span>2</span><div><b>Розберемо ваш бізнес</b>подивимось конкурентів і де шукають ваших клієнтів</div></li>
           <li><span>3</span><div><b>Запропонуємо план запуску</b>що зробити першим і що можна закрити з гранту</div></li>
         </ol>
         <a class="btn" href="https://t.me/cryptomaus" target="_blank" rel="noopener">Написати в Telegram</a>
-        <a class="btn-ghost" href="vlasna-sprava.html">Все про грант «Власна справа»</a>
+        <button type="button" class="btn-ghost" id="res-retry" hidden>Спробувати ще раз</button>
+        <a class="btn-ghost" id="res-more" href="vlasna-sprava.html">Все про грант «Власна справа»</a>
       </div>
     </section>
 
@@ -437,6 +441,7 @@
   function bad(id,on){ document.getElementById('w-'+id).classList.toggle('bad',on); }
   ['name','phone'].forEach(id=>document.getElementById('f-'+id).addEventListener('input',()=>bad(id,false)));
 
+  document.getElementById('res-retry').addEventListener('click',()=>document.getElementById('send').click());
   document.getElementById('send').addEventListener('click', async ()=>{
     const v=id=>document.getElementById(id).value.trim().replace(/[*_`\[\]]/g,'');
     const name=v('f-name'), phone=v('f-phone');
@@ -464,18 +469,36 @@
       L.push('Разово: '+fmt(quote.once)+(quote.monthly?' · Щомісяця: '+fmt(quote.monthly):''));
     }
 
+    const sendBtn=document.getElementById('send');
+    if(sendBtn.dataset.busy) return;
+    sendBtn.dataset.busy='1'; sendBtn.style.opacity='.6'; sendBtn.textContent='Надсилаємо…';
+
+    let sent=false, reason='';
+    try{
+      await window.STARTAI_SEND_LEAD(L.join('\n'));
+      sent=true;
+      if(typeof ttq!=='undefined') ttq.track('SubmitForm');
+      if(typeof gtag==='function') gtag('event','generate_lead');
+    }catch(e){ console.error(e); reason=(e&&e.code?e.code+' ':'')+((e&&e.message)||'network'); }
+
+    if(!sent){
+      delete sendBtn.dataset.busy; sendBtn.style.opacity=''; sendBtn.textContent='Надіслати ще раз';
+    }
     document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
     document.querySelectorAll('#stepper li').forEach(li=>{li.classList.add('done');li.classList.remove('cur');});
-    document.getElementById('res-hint').textContent='Дякуємо, '+name+'! Ми вже бачимо ваші відповіді і підготуємось до розмови.';
+    document.getElementById('res-ok').hidden=!sent;
+    document.getElementById('res-title').textContent=sent?'Бриф отримано':'Не вдалося надіслати бриф';
+    document.getElementById('res-hint').textContent=sent
+      ?'Дякуємо, '+name+'! Ми вже бачимо ваші відповіді і підготуємось до розмови.'
+      :name+', заявка не дійшла через технічну помилку. Спробуйте ще раз або напишіть нам у Telegram — відповімо одразу.';
+    const err=document.getElementById('res-err');
+    err.hidden=sent; err.textContent=sent?'':'Помилка: '+reason;
+    document.getElementById('res-retry').hidden=sent;
+    document.getElementById('res-steps').hidden=!sent;
+    document.getElementById('res-more').hidden=!sent;
     const r=document.getElementById('result'); r.classList.add('active');
     const top=document.querySelector('.form').getBoundingClientRect().top+scrollY-16;
     if(scrollY>top) scrollTo({top,behavior:'smooth'});
-
-    try{
-      await window.STARTAI_SEND_LEAD(L.join('\n'));
-      if(typeof ttq!=='undefined') ttq.track('SubmitForm');
-      if(typeof gtag==='function') gtag('event','generate_lead');
-    }catch(e){ console.error(e); }
   });
 })();
 </script>

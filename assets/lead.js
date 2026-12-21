@@ -4,17 +4,34 @@
   var BOT = '8741925031:AAHacGEzHZFa3OHe81g1C07tTEBEr-jVaHk';
   var CHAT = '503549265';
 
-  window.STARTAI_SEND_LEAD = function (text) {
+  // Form-encoded body is a "simple" request: no CORS preflight, fewer ways for a browser or extension to block it.
+  function post(params) {
     return fetch('https://api.telegram.org/bot' + BOT + '/sendMessage', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: CHAT, text: text, parse_mode: 'Markdown' })
+      body: new URLSearchParams(params)
     }).then(function (response) {
-      if (!response.ok) throw new Error('Telegram request failed: HTTP ' + response.status);
-      return response.json();
-    }).then(function (result) {
-      if (!result.ok) throw new Error('Telegram rejected the message');
-      return result;
+      return response.json().catch(function () {
+        return { ok: false, error_code: response.status, description: 'HTTP ' + response.status };
+      });
+    });
+  }
+
+  function fail(result) {
+    var error = new Error(result.description || ('Telegram error ' + result.error_code));
+    error.code = result.error_code;
+    throw error;
+  }
+
+  // Sends with Markdown; if Telegram can't parse it (400), resends the same text as plain text so the lead is never lost.
+  window.STARTAI_SEND_LEAD = function (text) {
+    return post({ chat_id: CHAT, text: text, parse_mode: 'Markdown' }).then(function (result) {
+      if (result.ok) return result;
+      if (result.error_code === 400) {
+        return post({ chat_id: CHAT, text: text.replace(/[*_`]/g, '') }).then(function (plain) {
+          return plain.ok ? plain : fail(plain);
+        });
+      }
+      return fail(result);
     });
   };
 })(window);
