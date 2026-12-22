@@ -74,7 +74,7 @@ nav.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:r
 .nav-cta{min-height:42px;padding:0 18px;font-size:14px;border-radius:12px}
 
 /* hero */
-.hero{padding:64px 0 40px;overflow:hidden}
+.hero{padding:64px 0 80px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero h1{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(36px,5vw,66px);line-height:1.02;letter-spacing:-.03em;margin:18px 0 22px}
 .hero h1 span{display:block;background:linear-gradient(92deg,#fff 10%,#9DB7FF 55%,#8C7BFF 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -223,6 +223,34 @@ x-tap{display:block;position:absolute;left:50%;top:50%;width:30px;height:30px;ma
 .flow3 li.done{color:var(--muted)}
 .flow3 li.done b{background:rgba(43,212,168,.2);color:#5fe0c0}
 
+/* light bands: every other section, starting with the hero */
+.light{--bg:#E6EFFF;--card:#fff;--line:rgba(30,60,130,.13);--line2:rgba(30,60,130,.26);--text:#0B1224;--muted:#44527A;--dim:#6A79A0;--blue2:#2E6FF2;color:var(--text);background:radial-gradient(55% 70% at 88% 0%,rgba(124,108,242,.16),transparent 60%),radial-gradient(45% 60% at 0% 100%,rgba(23,165,137,.12),transparent 60%),linear-gradient(180deg,#EAF2FF 0%,#D9E7FF 60%,#E4EDFF 100%)}
+nav.top.light{background:rgba(236,243,255,.96);border-bottom-color:rgba(30,60,130,.1)}
+.light .logo b{color:#fff;box-shadow:0 6px 16px -6px rgba(46,111,242,.8)}
+.light .btn-ghost{background:#fff;border-color:rgba(30,60,130,.18);box-shadow:0 10px 24px -16px rgba(20,40,90,.4)}
+.light .btn-ghost:hover{background:#fff;border-color:var(--blue)}
+.hero.light h1 span{background:linear-gradient(92deg,#0B1224 15%,#2B57D6 60%,#6C5CE7 95%);-webkit-background-clip:text;background-clip:text}
+.light .hero-facts li{background:rgba(255,255,255,.72)}
+.light .hero-facts svg{color:#0f9a7b}
+.light .switch button{background:rgba(255,255,255,.65)}
+.light .switch button[aria-pressed="true"]{background:var(--biz,var(--blue))}
+.light .fan[data-step] .phone{filter:saturate(.45) brightness(.9)}
+.light .fan[data-step="1"] .p-left,.light .fan[data-step="2"] .p-mid,.light .fan[data-step="3"] .p-right{filter:none}
+.light .ticket{box-shadow:0 18px 36px -18px rgba(20,40,90,.5),0 0 0 1px rgba(30,60,130,.08)}
+.light .flow3 li{background:rgba(255,255,255,.65)}
+.light .flow3 li.on{background:color-mix(in srgb,var(--biz,#2E6FF2) 14%,#fff)}
+.light .flow3 b{background:rgba(30,60,130,.08)}
+.light .flow3 li.done b{background:rgba(23,165,137,.16);color:#0f8a6f}
+.light .path{background:#fff;box-shadow:0 22px 44px -32px rgba(20,40,90,.5)}
+.light .path .ico{background:rgba(46,111,242,.1)}
+.light .path.grant{background:linear-gradient(160deg,#dcf5ee,#fff 70%)}
+.light .path.grant .ico{background:rgba(23,165,137,.16);color:#0f8a6f}
+.light .path.grant .go{color:#0f8a6f}
+.light .how li{background:#fff;box-shadow:0 22px 44px -32px rgba(20,40,90,.5)}
+.light .how li::before{color:#fff}
+.light .final{--text:#ECF1FF;--muted:#9FB0D9;--line2:rgba(120,155,255,.3);--blue2:#5B8CFF;color:var(--text);box-shadow:0 40px 80px -40px rgba(11,18,36,.7)}
+.light .final .btn-ghost{background:rgba(255,255,255,.04);border-color:rgba(120,155,255,.3);box-shadow:none}
+
 /* grant offer with the reel */
 .grant-offer{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:44px;border-radius:30px;background:linear-gradient(135deg,rgba(23,165,137,.22),rgba(46,111,242,.12) 55%,rgba(124,108,242,.14));border:1px solid rgba(23,165,137,.32);position:relative;overflow:hidden}
 .grant-offer::before{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,212,168,.25),transparent);pointer-events:none}
@@ -235,7 +263,7 @@ x-tap{display:block;position:absolute;left:50%;top:50%;width:30px;height:30px;ma
 .reel video{display:block;width:100%;height:100%;object-fit:cover;border-radius:27px;background:#0B1224}
 
 /* section frame */
-.sec{padding:110px 0}
+.sec{padding:100px 0}
 .sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:48px;max-width:760px}
 
 /* flow */
@@ -327,9 +355,6 @@ x-tap{display:block;position:absolute;left:50%;top:50%;width:30px;height:30px;ma
 .works-track{display:flex;gap:18px;width:max-content;animation:marquee 46s linear infinite}
 .works:hover .works-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}
-#works{background:radial-gradient(60% 70% at 85% 0%,rgba(124,108,242,.16),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(23,165,137,.12),transparent 60%),linear-gradient(180deg,#EAF2FF 0%,#D9E7FF 60%,#E4EDFF 100%);color:#0B1224}
-#works .mono{color:#2E6FF2}
-#works .h2{color:#0B1224}
 .work{width:320px;flex:none;border-radius:20px;overflow:hidden;background:#fff;border:1px solid rgba(46,111,242,.14);box-shadow:0 26px 50px -30px rgba(20,40,90,.5)}
 .work .shot{height:204px;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,#fff),color-mix(in srgb,var(--c) 6%,#fff));padding:14px 14px 0}
 .work .browser{height:100%;border-radius:12px 12px 0 0;background:#fff;overflow:hidden;position:relative;box-shadow:0 10px 26px -14px rgba(20,40,90,.45)}
@@ -409,6 +434,8 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
   .flow3{margin-top:34px;gap:6px}
   .flow3 li{font-size:12px;padding:5px 11px 5px 5px}
   .grant-offer{padding:26px 20px;gap:30px}
+  .sec{padding:72px 0}
+  .hero{padding-bottom:56px}
   .reel{width:min(280px,82vw);margin:0 auto}
   .paths,.faq,.how{grid-template-columns:1fr}
   .care{grid-template-columns:auto 1fr}
@@ -428,7 +455,7 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
 <body>
 <div class="sky" aria-hidden="true"></div>
 
-<nav class="top" aria-label="Головне меню">
+<nav class="top light" aria-label="Головне меню">
   <div class="wrap nav-in">
     <a href="./" class="logo" aria-label="StartAI — на головну"><b>S</b><span>Start<em>AI</em></span></a>
     <div class="nav-links">
@@ -441,7 +468,7 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero light">
   <div class="wrap hero-grid">
     <div>
       <p class="mono where"><i></i>// працюємо по всій Україні</p>
@@ -498,7 +525,7 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
   </div>
 </section>
 
-<section class="sec" id="start" style="padding-top:20px">
+<section class="sec light" id="start">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="mono">// з чого ви починаєте</p>
@@ -571,7 +598,7 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
   </div>
 </section>
 
-<section class="sec" id="works" style="padding-bottom:70px">
+<section class="sec light" id="works">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="mono">// роботи</p>
@@ -583,7 +610,7 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
   </div>
 </section>
 
-<section class="sec" id="grant" style="padding-top:40px">
+<section class="sec" id="grant">
   <div class="wrap">
     <div class="grant-offer rv">
       <div>
@@ -605,7 +632,7 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
   </div>
 </section>
 
-<section class="sec" style="padding-top:40px">
+<section class="sec light">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="mono">// як ми працюємо</p>
@@ -620,7 +647,7 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
   </div>
 </section>
 
-<section class="sec" style="padding-top:40px">
+<section class="sec">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="mono">// питання</p>
@@ -637,7 +664,7 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
   </div>
 </section>
 
-<section class="sec" style="padding-top:30px">
+<section class="sec light">
   <div class="wrap">
     <div class="final rv">
       <div>
