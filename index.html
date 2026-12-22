@@ -327,20 +327,18 @@ x-tap{display:block;position:absolute;left:50%;top:50%;width:30px;height:30px;ma
 .works-track{display:flex;gap:18px;width:max-content;animation:marquee 46s linear infinite}
 .works:hover .works-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}
-.work{width:300px;flex:none;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.work .shot{height:184px;position:relative;background:#0e1530;padding:14px 14px 0}
-.work .browser{height:100%;border-radius:12px 12px 0 0;background:#fff;overflow:hidden;position:relative}
+#works{background:radial-gradient(60% 70% at 85% 0%,rgba(124,108,242,.16),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(23,165,137,.12),transparent 60%),linear-gradient(180deg,#EAF2FF 0%,#D9E7FF 60%,#E4EDFF 100%);color:#0B1224}
+#works .mono{color:#2E6FF2}
+#works .h2{color:#0B1224}
+.work{width:320px;flex:none;border-radius:20px;overflow:hidden;background:#fff;border:1px solid rgba(46,111,242,.14);box-shadow:0 26px 50px -30px rgba(20,40,90,.5)}
+.work .shot{height:204px;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,#fff),color-mix(in srgb,var(--c) 6%,#fff));padding:14px 14px 0}
+.work .browser{height:100%;border-radius:12px 12px 0 0;background:#fff;overflow:hidden;position:relative;box-shadow:0 10px 26px -14px rgba(20,40,90,.45)}
+.work .browser img{display:block;width:100%;height:calc(100% - 16px);object-fit:cover;object-position:top}
 .work .browser::before{content:'';display:block;height:16px;background:#eef1f6;border-bottom:1px solid #e1e6ef}
 .work .browser i{position:absolute;top:5px;left:8px;width:6px;height:6px;border-radius:50%;background:#ff6058;box-shadow:9px 0 0 #ffbd2e,18px 0 0 #28c940}
-.work .wh{height:92px;margin:7px;border-radius:9px;position:relative;overflow:hidden;background:var(--c)}
-.work .wh::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(255,255,255,.45),transparent 60%)}
-.work .wh b{position:absolute;left:10px;bottom:9px;right:10px;color:#fff;font-size:13px;font-weight:800;line-height:1.15;z-index:1}
-.work .wl{display:flex;gap:5px;padding:0 7px}
-.work .wl span{height:7px;border-radius:4px;background:#e6eaf2;flex:1}
-.work .wl span:last-child{flex:.6;background:var(--c);opacity:.8}
 .work .cap{padding:14px 16px 16px}
-.work .cap b{display:block;font-size:15.5px}
-.work .cap span{color:var(--muted);font-size:13.5px}
+.work .cap b{display:block;font-size:15.5px;color:#0B1224}
+.work .cap span{color:#4A5878;font-size:13.5px}
 
 /* grant band */
 .grant-band{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:40px;border-radius:28px;background:linear-gradient(135deg,rgba(23,165,137,.2),rgba(46,111,242,.12) 60%,rgba(124,108,242,.12));border:1px solid rgba(23,165,137,.3);overflow:hidden;position:relative}
@@ -798,9 +796,9 @@ footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
   }
 
   /* portfolio: surface only, no client details */
-  var WORKS=[['Евакуатор','Сайт, калькулятор, заявки в Telegram','#E25B3C','Евакуатор цілодобово'],['Адвокат','Сайт-візитка з записом на консультацію','#2E4F8C','Юридичний захист'],['Будівельна компанія','Сайт з AI-чатом і заявками','#C88A2E','Будуємо під ключ'],['Poruch — афіша подій','Вебсервіс і застосунок','#6846FF','Події поруч з вами'],['Сонячні станції','Сайт і заявки на розрахунок','#F2B705','Сонце на вашому даху'],['Мережа сайтів для бренду','11 сайтів для одного бренду','#17A589','Сайти для кожного напряму']];
+  var WORKS=[['Евакуатор','Сайт, калькулятор, заявки в Telegram','#E25B3C','evak'],['Адвокат','Сайт-візитка з записом на консультацію','#2E4F8C','lawyer'],['Будівельна компанія','Сайт з AI-чатом і заявками','#C88A2E','build'],['Poruch — афіша подій','Вебсервіс і застосунок','#6846FF','poruch'],['Сонячні станції','Сайт і заявки на розрахунок','#F2B705','solar'],['Мережа сайтів для бренду','11 сайтів для одного бренду','#17A589','network']];
   var track=document.getElementById('works-track');
-  function card(w){return '<article class="work" style="--c:'+w[2]+'"><div class="shot" aria-hidden="true"><div class="browser"><i></i><div class="wh"><b>'+esc(w[3])+'</b></div><div class="wl"><span></span><span></span><span></span></div></div></div><div class="cap"><b>'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div></article>'}
+  function card(w){return '<article class="work" style="--c:'+w[2]+'"><div class="shot"><div class="browser"><i></i><img src="assets/works/'+w[3]+'.jpg" alt="'+esc(w[0])+': головна сторінка" loading="lazy" decoding="async" width="600" height="349"></div></div><div class="cap"><b>'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div></article>'}
   var html=WORKS.map(card).join('');
   track.innerHTML=html+html.replace(/<article class="work"/g,'<article class="work" aria-hidden="true"');
 
